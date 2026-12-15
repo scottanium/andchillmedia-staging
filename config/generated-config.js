@@ -15,7 +15,7 @@ globalThis.ACM_CONFIG={
   "profileHistory": "stg_acm_p_{id}_{kind}_v1"
  },
  "cache": {
-  "shell": "free-music-shell-v10-staging",
+  "shell": "free-music-shell-v11-staging",
   "data": "free-media-data-v4-staging",
   "images": "free-media-img-v1-staging"
  },
@@ -28,6 +28,25 @@ globalThis.ACM_CONFIG={
   "loadWorkers": 3,
   "firstChunks": 4,
   "maxProfiles": 8
+ },
+ "music": {
+  "restartAfterSeconds": 3,
+  "seekStepSeconds": 10,
+  "maxErrorSkips": 5,
+  "genreShuffle": true,
+  "genreShuffleRepeat": true,
+  "lockScreenArtwork": [
+   {
+    "src": "./icon-192.png",
+    "sizes": "192x192",
+    "type": "image/png"
+   },
+   {
+    "src": "./icon-512.png",
+    "sizes": "512x512",
+    "type": "image/png"
+   }
+  ]
  },
  "profileEmoji": [
   "😀",
