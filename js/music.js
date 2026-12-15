@@ -6,6 +6,7 @@ let view = {level:'genre', genre:null, artist:null, album:null};
 let queue = [];
 let qIndex = -1;
 let shuffle = false;
+let shuffleGenre = null;   // genre whose shuffled queue is playing (Shuffle pressed on that genre's screen), else null
 const audio = document.getElementById('audio');
 const $ = (id)=>document.getElementById(id);
 const {esc,hue,initial}=ACMUtil;   // shared helpers: js/helpers.js

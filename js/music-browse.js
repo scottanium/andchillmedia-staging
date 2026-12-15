@@ -19,8 +19,9 @@ function renderCrumbs(){
   if(view.album) add(view.album, ()=>{}, true);
 }
 
-function playList(list, start=0){
+function playList(list, start=0, keepGenreShuffle=false){
   if(!list.length) return;
+  if(!keepGenreShuffle) shuffleGenre=null;   // picking something else ends the genre shuffle
   queue=list; qIndex=start; playCurrent();
 }
 
@@ -32,14 +33,23 @@ function playCurrent(){
   setNowArt(t);
   $('play').textContent=ACM_CONFIG.text.buttons.pause;
   recordListen(t);
-  const art=artUrl(t);
-  if(navigator.mediaSession){
-    navigator.mediaSession.metadata = new MediaMetadata({title:t.t, artist:t.ar, album:t.al, artwork: art?[{src:art, sizes:'200x200', type:'image/jpeg'}]:[]});
-    navigator.mediaSession.setActionHandler('previoustrack', ()=>$('prev').click());
-    navigator.mediaSession.setActionHandler('nexttrack', ()=>$('next').click());
-    navigator.mediaSession.setActionHandler('play', ()=>audio.play());
-    navigator.mediaSession.setActionHandler('pause', ()=>audio.pause());
-  }
+  updateMediaSession(t);   // lock-screen / notification info + controls: js/music-controls.js
+}
+
+// Fisher-Yates shuffle (copy)
+function shuffledCopy(list){
+  const a=list.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const x=a[i]; a[i]=a[j]; a[j]=x; }
+  return a;
+}
+// All tracks of one genre (respecting the music search box, like the lists on screen).
+function genreTracks(g){ return filtered().filter(t=>t.g===g); }
+// Shuffle pressed inside a genre: play that whole genre as a shuffled queue that keeps going through it.
+function startGenreShuffle(g){
+  const list=shuffledCopy(genreTracks(g));
+  if(!list.length) return;
+  shuffleGenre=g; shuffle=true; $('btnShuffle').classList.add('active');
+  playList(list, 0, true);
 }
 
 function render(){
